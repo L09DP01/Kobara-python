@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=77.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kobara"
+version = "2.0.0"
+description = "Official Python SDK for Kobara payments and MonCash/NatCash withdrawals"
+readme = "README.md"
+requires-python = ">=3.8"
+license = "MIT"
+authors = [
+    {name = "Kobara Dev Team", email = "dev@kobara.app"}
+]
+keywords = ["kobara", "moncash", "haiti", "payments", "fintech", "sdk"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = [
+    "requests>=2.25.0"
+]
+
+[project.urls]
+Documentation = "https://docs.kobara.app/docs/python-sdk"
+Homepage = "https://kobara.app"
+Repository = "https://github.com/L09DP01/Kobara-python"
+Issues = "https://github.com/L09DP01/Kobara-python/issues"
+
+[tool.setuptools.packages.find]
+include = ["kobara*"]
+
+[tool.setuptools.package-data]
+kobara = ["py.typed"]
