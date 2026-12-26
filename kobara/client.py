@@ -18,7 +18,7 @@ class KobaraClient:
             "Authorization": f"Bearer {self.api_key}",
             "Content-Type": "application/json",
             "Accept": "application/json",
-            "User-Agent": "Kobara-Python/2.0.0",
+            "User-Agent": "Kobara-Python/2.1.0",
         })
 
         # Register Resources

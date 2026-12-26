@@ -19,7 +19,7 @@ class KobaraSdkV2Tests(unittest.TestCase):
         }
 
     def test_version_and_default_base_url(self):
-        self.assertEqual(__version__, "2.0.0")
+        self.assertEqual(__version__, "2.1.0")
         self.assertEqual(self.client.base_url, "https://api.kobara.app/v1")
 
     def test_payment_uses_v1_route_and_idempotency(self):
