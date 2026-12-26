@@ -43,13 +43,19 @@ class KobaraClient:
             data = response.json()
         except ValueError:
             data = {}
+        if not isinstance(data, dict):
+            data = {}
 
         if not (200 <= response.status_code < 300):
             message = data.get("message") or data.get("error") or response.reason or "Unknown API Error"
             if not isinstance(message, str):
                 message = str(message)
             error_type = data.get("type", "api_error")
-            raise KobaraAPIError(message, status_code=response.status_code, error_type=error_type)
+            code = data.get("code") or data.get("error")
+            payment = data.get("data")
+            raise KobaraAPIError(message, status_code=response.status_code, error_type=error_type,
+                                 code=code if isinstance(code, str) else None,
+                                 payment_id=payment.get("id") if isinstance(payment, dict) else None)
 
         return data
 

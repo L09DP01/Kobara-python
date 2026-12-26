@@ -35,3 +35,26 @@ withdrawal = client.withdrawals.create({
 Les retraits API acceptent uniquement `moncash` et `natcash`. L'URL par défaut est `https://api.kobara.app/v1`; une UUID d'idempotence est générée si elle est omise.
 
 Documentation: https://docs.kobara.app/docs/python-sdk
+## Vérification et session carte
+
+Avec les méthodes de la branche source actuelle :
+
+```python
+result = client.payments.get(payment["data"]["id"])
+# Vérifiez le montant, la devise, l'environnement et le statut côté serveur.
+```
+
+Pour une commande créée avec provider card :
+
+```python
+session = client.payments.create_session({
+    "payment_id": payment["data"]["id"],
+    "origin": "https://shop.example",
+    "order_reference": "ORDER-1001",
+    "payment_methods": ["card"],
+})
+```
+
+Utilisez [le SDK navigateur](https://docs.kobara.app/docs/payment-sdk) avec la session. Pour les parcours de redirection, suivez checkout_url retournée. KobaraAPIError expose status_code, code et payment_id lorsqu'ils sont disponibles. Vérifiez toute tentative incertaine avant de réessayer.
+
+Tests : `python -m unittest discover -s tests`. Les nouvelles méthodes nécessitent une version du package qui les contient.
